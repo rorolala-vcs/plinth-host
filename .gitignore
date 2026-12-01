@@ -1,9 +1,6 @@
-# Build output: the tree laid out for hand-off under build/.
-build/
-
-# Build cache: every project's output, one directory per project.
-# - Named by `Directory.Build.props`, which puts the output of every project here.
-.cache/
+# Build output: each project writes its own, beside its sources.
+bin/
+obj/
 
 # Third-party sources: the face the programs are drawn in.
 # - `THIRD_PARTY/Fonts/NotoSans` holds the Noto Sans files, laid beside the programs with their
@@ -21,6 +18,9 @@ build/
 
 # Drafts: working files named with a leading `__`, the changelog's draft and its rewrites among them.
 __*
+
+# Python byte code: the cache a run of the changelog editor writes beside it.
+__pycache__/
 
 # IDE state: the project files the editors write.
 .idea/
