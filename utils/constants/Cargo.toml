@@ -1,7 +1,0 @@
-[package]
-name = "rorolala-utils-constants"
-version.workspace = true
-edition.workspace = true
-
-[dependencies]
-rorolala-utils-lazyffi.workspace = true

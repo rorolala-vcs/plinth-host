@@ -1,7 +1,0 @@
-[package]
-name = "rorolala-dev-rsharp-bindgen"
-version.workspace = true
-edition.workspace = true
-
-[dependencies]
-rorolala-chunking.workspace = true
