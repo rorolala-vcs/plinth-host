@@ -1,9 +1,9 @@
 Record what changed, and seal a version when it is released.
-USAGE: cargo changelog <COMMAND> [ARGS...]
+USAGE: python dev/changelog <COMMAND> [ARGS...]
 
 COMMANDS:
-   set-version <VERSION>  Set workspace.package.version and refresh Cargo.lock
-   get-version            Print the workspace version; exit 10 when it is absent
+   set-version <VERSION>  Set the <Version> of the contract project
+   get-version            Print the manifest version; exit 10 when it is absent
    write-reset            Reset the draft at __CHANGELOG_DRAFT.md
    write                  Merge the draft into dev/CHANGELOG-DETAILS.md and regenerate CHANGELOG.md
    render-summary         Regenerate CHANGELOG.md from dev/CHANGELOG-DETAILS.md
