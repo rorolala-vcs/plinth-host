@@ -93,6 +93,7 @@ A host with no `application/` beside it runs the same shell with no plugins: tha
 - `Develop/CHANGELOG-DETAILS.md` is the details a person writes; `CHANGELOG.md` at the root is generated from it.
 - `python Develop/Changelog write-reset` writes the draft, `write` merges it into the open version, `render-summary` regenerates the summary after a hand edit, and `archive` dates and seals the open version.
 - A command refuses to rewrite a file that already has changes of its own unless `--allow-dirty` is passed.
+- `.agents/skills/changelog-entry/SKILL.md` decides when an entry is needed and what its scope is; load it before recording a change to what ships.
 
 ## Mechanics
 
