@@ -1,9 +1,15 @@
 name: CI
 
-# Every push, on every branch: a change is checked where it is written rather than only where it
-# lands, and a branch that cannot pass this is one nobody has to find out about later.
+# Every push to a branch: a change is checked where it is written rather than only where it lands,
+# and a branch that cannot pass this is one nobody has to find out about later.
+#
+# A tag push runs nothing. The tag names a commit a branch push has already checked, and the job that
+# turns a tag into a release is somebody else's: a second workflow answering the same push is how
+# that one is made to fail.
 on:
   push:
+    branches:
+      - "**"
   workflow_dispatch:
 
 env:
