@@ -4,7 +4,7 @@ import os
 import tempfile
 import unittest
 
-from changelog import draft, errors
+from Changelog import draft, errors
 
 
 class DraftTests(unittest.TestCase):

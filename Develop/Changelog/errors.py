@@ -9,7 +9,7 @@ EC_NO_VERSION = 10
 
 # How a person runs this program. Every message that names a command names this, so the words a
 # reader is told to run are the ones this repository has rather than the ones the tool once had.
-PROGRAM = "python dev/changelog/changelog.py"
+PROGRAM = "python Develop/Changelog"
 
 
 class Failure(Exception):
@@ -95,14 +95,14 @@ def details_missing(path: str) -> Failure:
 
 def stale_unreleased(stale: str, current: str) -> Failure:
     return Failure(
-        f"`dev/CHANGELOG-DETAILS.md` still has `{stale}` unreleased, but the manifest is at "
+        f"`Develop/CHANGELOG-DETAILS.md` still has `{stale}` unreleased, but the manifest is at "
         f"`{current}`; run `{PROGRAM} archive` to seal it, then write again"
     )
 
 
 def no_unreleased() -> Failure:
     return Failure(
-        "`dev/CHANGELOG-DETAILS.md` has no `(Unreleased)` section to archive"
+        "`Develop/CHANGELOG-DETAILS.md` has no `(Unreleased)` section to archive"
     )
 
 

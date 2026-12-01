@@ -2,7 +2,7 @@
 
 import unittest
 
-from changelog import date, errors, manifest, version
+from Changelog import date, errors, manifest, version
 
 MANIFEST = "Plinth.Contract/Plinth.Contract.csproj"
 

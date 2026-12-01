@@ -15,7 +15,7 @@ from . import read_text, refuse_unmatched, replace_atomically
 
 
 def run(args: list[str], allow_dirty: bool) -> int:
-    """Writes `CHANGELOG.md` from `dev/CHANGELOG-DETAILS.md`."""
+    """Writes `CHANGELOG.md` from `Develop/CHANGELOG-DETAILS.md`."""
     refuse_unmatched(args, "render-summary")
 
     workspace = Workspace.discover()

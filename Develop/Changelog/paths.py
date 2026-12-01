@@ -1,6 +1,6 @@
 """Where the editor works: the repository root, and the files it reads and writes there.
 
-The root is the repository's, not the nearest project's: a command run from inside `dev/changelog`
+The root is the repository's, not the nearest project's: a command run from inside `Develop/Changelog`
 must still set the version of the tree it belongs to. `git` answers where the repository starts;
 the manifest at that root is then checked for the version element.
 """
@@ -11,7 +11,7 @@ import subprocess
 from . import errors, manifest
 
 # The detailed changelog: the file a person writes and `CHANGELOG.md` is generated from.
-DETAILS = "dev/CHANGELOG-DETAILS.md"
+DETAILS = "Develop/CHANGELOG-DETAILS.md"
 
 # The generated summary of the details, at the repository root.
 CHANGELOG = "CHANGELOG.md"

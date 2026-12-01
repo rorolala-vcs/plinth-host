@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from changelog import main
+from Changelog import main
 
 MANIFEST = "Plinth.Contract/Plinth.Contract.csproj"
 
@@ -28,7 +28,7 @@ class CommandTests(unittest.TestCase):
         self.addCleanup(os.chdir, self.previous)
 
         os.makedirs(os.path.join(self.root, "Plinth.Contract"))
-        os.makedirs(os.path.join(self.root, "dev"))
+        os.makedirs(os.path.join(self.root, "Develop"))
 
         with open(os.path.join(self.root, MANIFEST), "w", encoding="utf-8") as handle:
             handle.write(PROJECT)
@@ -95,7 +95,7 @@ class CommandTests(unittest.TestCase):
 
         self.assertEqual(main.main(["write"]), 0)
 
-        details = self.read("dev/CHANGELOG-DETAILS.md")
+        details = self.read("Develop/CHANGELOG-DETAILS.md")
         self.assertIn("# 0.19.0 (Unreleased)", details)
         self.assertIn("### 1. [`cli`] Fix the blocking read", details)
         self.assertIn("The body.", details)
@@ -103,7 +103,7 @@ class CommandTests(unittest.TestCase):
 
         summary = self.read("CHANGELOG.md")
         self.assertIn(
-            "[See details](dev/CHANGELOG-DETAILS.md#1-cli-fix-the-blocking-read)",
+            "[See details](Develop/CHANGELOG-DETAILS.md#1-cli-fix-the-blocking-read)",
             summary,
         )
 
@@ -126,7 +126,7 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(main.main(["write"]), 1)
         self.assertEqual(main.main(["write", "--allow-dirty"]), 0)
 
-        self.assertIn("Second", self.read("dev/CHANGELOG-DETAILS.md"))
+        self.assertIn("Second", self.read("Develop/CHANGELOG-DETAILS.md"))
 
     def test_archive_seals_the_open_version(self):
         self.assertEqual(main.main(["write-reset"]), 0)
@@ -134,7 +134,7 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(main.main(["write"]), 0)
         self.assertEqual(main.main(["archive", "--allow-dirty"]), 0)
 
-        details = self.read("dev/CHANGELOG-DETAILS.md")
+        details = self.read("Develop/CHANGELOG-DETAILS.md")
         self.assertIn("# 0.19.0 (", details)
         self.assertNotIn("(Unreleased)", details)
 

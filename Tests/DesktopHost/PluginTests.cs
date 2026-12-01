@@ -13,6 +13,11 @@ namespace PlinthHost.IntegrationTests;
 /// </remarks>
 public sealed class PluginTests
 {
+    /// <summary>The two fixtures in the order the file names them.</summary>
+    private static readonly string[] AlphaThenBeta = ["it.alpha", "it.beta"];
+
+    /// <summary>The one fixture left when a dependency is named after its dependent.</summary>
+    private static readonly string[] AlphaAlone = ["it.alpha"];
     /// <summary>Begins each test from no configuration at all.</summary>
     public PluginTests() => DataHome.Clean();
 
@@ -113,8 +118,8 @@ public sealed class PluginTests
         manager.Load(Order(("it.alpha", true), ("it.beta", true)));
 
         Assert.Equal(
-            new[] { "it.alpha", "it.beta" },
-            manager.LoadOrder.Select(planned => planned.Id.Value).ToArray()
+            AlphaThenBeta,
+            manager.LoadOrder.Select(planned => planned.Id.Value)
         );
     }
 
@@ -127,8 +132,8 @@ public sealed class PluginTests
         manager.Load(Order(("it.beta", true), ("it.alpha", true)));
 
         Assert.Equal(
-            new[] { "it.alpha" },
-            manager.LoadOrder.Select(planned => planned.Id.Value).ToArray()
+            AlphaAlone,
+            manager.LoadOrder.Select(planned => planned.Id.Value)
         );
         Assert.Contains(
             manager.Faults(manager.Configuration.Plugins),

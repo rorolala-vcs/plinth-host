@@ -4,10 +4,10 @@ import os
 import tempfile
 import unittest
 
-from changelog import git
-from changelog.ops import replace_atomically
+from Changelog import git
+from Changelog.ops import replace_atomically
 
-REWRITTEN = ["CHANGELOG.md", "dev/CHANGELOG-DETAILS.md"]
+REWRITTEN = ["CHANGELOG.md", "Develop/CHANGELOG-DETAILS.md"]
 
 
 class GitTests(unittest.TestCase):
@@ -20,8 +20,8 @@ class GitTests(unittest.TestCase):
             git.changed(" M CHANGELOG.md\n", REWRITTEN), [" M CHANGELOG.md"]
         )
         self.assertEqual(
-            git.changed("?? dev/CHANGELOG-DETAILS.md\n", REWRITTEN),
-            ["?? dev/CHANGELOG-DETAILS.md"],
+            git.changed("?? Develop/CHANGELOG-DETAILS.md\n", REWRITTEN),
+            ["?? Develop/CHANGELOG-DETAILS.md"],
         )
 
     def test_a_change_to_another_path_is_not_the_runs_business(self):
@@ -35,7 +35,7 @@ class GitTests(unittest.TestCase):
         self.assertEqual(
             len(
                 git.changed(
-                    "R  dev/CHANGELOG-DETAILS.md -> dev/OLD-DETAILS.md\n", REWRITTEN
+                    "R  Develop/CHANGELOG-DETAILS.md -> Develop/OLD-DETAILS.md\n", REWRITTEN
                 )
             ),
             1,

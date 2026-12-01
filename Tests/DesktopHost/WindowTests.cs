@@ -884,7 +884,7 @@ public sealed class WindowTests
 
         Assert.NotNull(inside);
 
-        using var carrying = DockDrag.Carrying(services.Docks.Instances.First());
+        using var carrying = DockDrag.Carrying(services.Docks.Instances[0]);
 
         main.DragDrop(
             inside.Value,

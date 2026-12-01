@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Edits the changelog, recording what changed in `dev/CHANGELOG-DETAILS.md`, generating `CHANGELOG.md` from it, and moving the version `Plinth.Contract` states, and is reached as `python dev/changelog`.
+Edits the changelog, recording what changed in `Develop/CHANGELOG-DETAILS.md`, generating `CHANGELOG.md` from it, and moving the version `Plinth.Contract` states, and is reached as `python Develop/Changelog`.
 
 ## Boundary
 

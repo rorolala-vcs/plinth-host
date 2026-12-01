@@ -17,6 +17,8 @@ namespace PlinthHost.IntegrationTests;
 /// </remarks>
 public sealed class DockTests
 {
+    /// <summary>The ordinals two instances of one dock are given.</summary>
+    private static readonly int[] Ordinals = [0, 1];
     /// <summary>
     /// A layout made from scratch is the arrangement a new user is given, as a tree and as ratios.
     /// </summary>
@@ -444,7 +446,7 @@ public sealed class DockTests
         manager.Activate(registration);
 
         Assert.Equal(2, manager.Instances.Count);
-        Assert.Equal(new[] { 0, 1 }, manager.Instances.Select(instance => instance.Ordinal).ToArray());
+        Assert.Equal(Ordinals, manager.Instances.Select(instance => instance.Ordinal));
     }
 
     /// <summary>Closing a toggle hides it and keeps it, so showing it again is the same instance.</summary>

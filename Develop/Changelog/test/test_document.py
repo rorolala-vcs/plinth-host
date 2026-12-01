@@ -2,8 +2,8 @@
 
 import unittest
 
-from changelog import document, errors
-from changelog.document import Document, Entry, summary
+from Changelog import document, errors
+from Changelog.document import Document, Entry, summary
 
 
 def entry(breaking, scopes, text, body):
@@ -180,13 +180,13 @@ class DocumentTests(unittest.TestCase):
         )
 
         self.assertEqual(
-            summary(text, "dev/CHANGELOG-DETAILS.md"),
+            summary(text, "Develop/CHANGELOG-DETAILS.md"),
             "# Changelog\n\nAll notable changes.\n\n"
             "# 0.1.0 (Unreleased)\n\n## Bugfix\n\n"
             "1. **\\[BREAKING!\\]** [`cli`] [`rola`] Fix it. "
-            "[See details](dev/CHANGELOG-DETAILS.md#1-breaking-cli-rola-fix-it)\n"
+            "[See details](Develop/CHANGELOG-DETAILS.md#1-breaking-cli-rola-fix-it)\n"
             "2. [`vault`] Summary. "
-            "[See details](dev/CHANGELOG-DETAILS.md#2-vault-summary)\n",
+            "[See details](Develop/CHANGELOG-DETAILS.md#2-vault-summary)\n",
         )
 
     def test_a_summary_leaves_out_the_bodies(self):
