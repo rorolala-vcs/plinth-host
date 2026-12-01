@@ -1,0 +1,46 @@
+_version: 2
+
+# What the example plugin says: what it is called, what its two docks are called, and the words its
+# own controls carry. Laid beside the plugin's assembly by the build, and read by the host's own
+# reader, so a key written here is a key the plugin's views read.
+
+example_todo:
+  name:
+    en: Example Todo
+    zh-CN: 待办示例
+
+  started:
+    en: Example Todo started
+    zh-CN: 待办示例已启动
+
+  dock:
+    list:
+      en: Todo List
+      zh-CN: 待办列表
+    details:
+      en: Todo Details
+      zh-CN: 待办详情
+
+  command:
+    add:
+      en: Add
+      zh-CN: 添加
+    remove:
+      en: Remove
+      zh-CN: 移除
+    clear:
+      en: Clear
+      zh-CN: 清空
+
+  field:
+    title:
+      en: Title
+      zh-CN: 标题
+    notes:
+      en: Notes
+      zh-CN: 备注
+
+  item:
+    untitled:
+      en: New todo
+      zh-CN: 新待办

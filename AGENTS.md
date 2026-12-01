@@ -7,6 +7,7 @@ Act as a professional Rorolala VCS developer working on `Plinth`.
 - `PlinthHost` is the program that runs the shell over an implementation laid beside it, in `application/`.
 - `Utilities/` holds the four projects the shell is dressed by: the translations, the face, the menus and the system icons.
 - `Tests/` holds the suite that drives the shell, and the fixture plugins it loads.
+- `Samples/Plinth.ExampleTodo` is a plugin written to be read: two docks over one list of todos, built against the contract and nothing else.
 - `Develop/Changelog` is the editor of what changed between releases.
 
 This repository is the framework alone. `RorolalaDesktop`, its plugins and the command line live in `rorolala-vcs`, which is the implementation of this boundary rather than part of it.
@@ -66,7 +67,9 @@ Text a person reads at run time, under `Plinth/i18n/` and `Utilities/DesktopI18n
 - `PlinthHost`: the program, which depends on the framework and on the face its crash window is drawn in. It reads an `IPlinthApplication` from `application/` beside itself and carries no implementation of its own.
 - `Utilities/`: the translations, the face, the menus and the system icons. Anything may depend on them; they do not depend on the framework.
 - `Tests/DesktopPlugins/`: fixture plugins, each a real assembly that compiles against the contract alone. `Tests/DesktopHost/` drives the shell and its own types, not only the contract.
+- `Samples/Plinth.ExampleTodo/`: the example, which compiles against the contract and the translations and depends on nothing else here. A change that needs an example of a plugin boundary changes it, rather than adding a second one.
 - `Develop/Changelog/`: the changelog editor, which belongs to no project and is run as `python Develop/Changelog`.
+- `Develop/Fonts/`: the one fetch the tree needs, the face the programs are drawn in, which is not carried here.
 
 A host with no `application/` beside it runs the same shell with no plugins: that is the state this repository is in, and a change that needs an implementation to work needs a fixture plugin instead.
 
@@ -79,7 +82,8 @@ A host with no `application/` beside it runs the same shell with no plugins: tha
 
 - The gate is `dotnet build Plinth.sln` and `dotnet test Plinth.sln`; both must be clean, and a warning fails the build because of `Directory.Build.props`.
 - The stricter tier is a second pass, on the projects a change touches: `dotnet msbuild Plinth.sln -t:Rebuild -warnAsError -p:AnalysisMode=All`. Every diagnostic is an error, and `.editorconfig` excuses each rule it excuses with its reason.
-- The window tests need the face the programs are drawn in: `THIRD_PARTY/Fonts/NotoSans`, the Noto Sans files at the pinned commit, which are not carried by the repository. Without them a test that draws text fails on the font, not on what it checks.
+- The window tests need the face the programs are drawn in: `THIRD_PARTY/Fonts/NotoSans`, the Noto Sans files at the pinned commit, which are not carried by the repository. `python Develop/Fonts/fetch.py` fetches them, and without them a test that draws text fails on the font, not on what it checks.
+- The example under `Samples/Plinth.ExampleTodo` runs as a program of its own: `python Develop/Fonts/fetch.py`, then `dotnet run --project Samples/Plinth.ExampleTodo/Application`.
 - `python -m unittest discover -s Develop/Changelog/test -t Develop` checks the changelog editor.
 - All four run on every push, on Windows and Linux, in `.github/workflows/ci.yml`, which fetches the face before it builds.
 

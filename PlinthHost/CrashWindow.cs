@@ -4,6 +4,8 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input.Platform;
 using Avalonia.Layout;
 using Avalonia.Media;
+
+using Plinth;
 using Plinth.Fonts;
 
 namespace PlinthHost;
@@ -146,6 +148,10 @@ internal sealed class CrashWindow : Window
 
         Content = layout;
     }
+
+    /// <summary>Shows a report the framework handed over.</summary>
+    /// <param name="report">What the run ended with, what it said, and where that was written.</param>
+    public static void Present(CrashReport report) => Show(report.Text, report.LogPath);
 
     /// <summary>Shows a report and waits until it is closed.</summary>
     /// <param name="report">What to show.</param>

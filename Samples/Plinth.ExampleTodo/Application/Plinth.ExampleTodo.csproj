@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Plinth.ExampleTodo</RootNamespace>
+    <!-- A window is what this program is, so it is started as one: no console is left behind on
+         Windows, and the entry point is the one below rather than a top-level statement. -->
+    <OutputType>WinExe</OutputType>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The framework this program is built on, and the whole of what it is built on. -->
+    <ProjectReference Include="../../../Plinth/Plinth.csproj" />
+    <!-- The plugin that ships with this program, built here so that the two are never out of step.
+         Its assembly is not linked in: the host loads it from the plugin directory, which is what a
+         plugin of any other author is loaded from too. -->
+    <ProjectReference
+            Include="../Plugin/Plinth.ExampleTodo.Plugin.csproj"
+            ReferenceOutputAssembly="false"
+        />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Where a plugin is read from, which is the framework's own default: `plugins/` beside the
+         program. Building this project lays the plugin it ships with there, so what was just built
+         is what runs. -->
+    <PluginOutput
+        >$(MSBuildThisFileDirectory)../Plugin/bin/$(Configuration)/$(TargetFramework)</PluginOutput>
+  </PropertyGroup>
+
+  <Target Name="LayOutThePlugin" AfterTargets="Build">
+    <ItemGroup>
+      <PluginFile Include="$(PluginOutput)/Plinth.ExampleTodo.Plugin.dll" />
+      <PluginWords Include="$(PluginOutput)/i18n/**/*.yml" />
+    </ItemGroup>
+
+    <Copy
+            SourceFiles="@(PluginFile)"
+            DestinationFolder="$(OutDir)plugins"
+            SkipUnchangedFiles="true"
+        />
+    <Copy
+            SourceFiles="@(PluginWords)"
+            DestinationFolder="$(OutDir)plugins/i18n/example_todo"
+            SkipUnchangedFiles="true"
+        />
+  </Target>
+
+</Project>

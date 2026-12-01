@@ -1,7 +1,6 @@
 using System.Reflection;
-using Plinth;
 
-namespace PlinthHost;
+namespace Plinth;
 
 /// <summary>
 /// Finds the implementation the shell is to run, which is the one answer the framework cannot give.

@@ -15,10 +15,6 @@ on:
 env:
   DOTNET_NOLOGO: "1"
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
-  # The Noto Sans commit the programs are drawn in, the same one the files under
-  # `THIRD_PARTY/Fonts/NotoSans` come from. The files are not carried by the repository, so a
-  # machine that checks the tree fetches them first.
-  FONT_COMMIT: ffebf8c1ee449e544955a7e813c54f9b73848eac
 
 jobs:
   check:
@@ -48,21 +44,8 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch the face the programs are drawn in
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          folder=THIRD_PARTY/Fonts/NotoSans
-          source="https://raw.githubusercontent.com/notofonts/noto-fonts/$FONT_COMMIT"
-          mkdir -p "$folder"
-
-          for weight in Regular Italic SemiBold Bold ExtraBold BoldItalic; do
-            curl -fsSL -o "$folder/NotoSans-$weight.ttf" \
-              "$source/hinted/ttf/NotoSans/NotoSans-$weight.ttf"
-          done
-
-          curl -fsSL -o "$folder/LICENSE" "$source/LICENSE"
-          printf '%s' "$FONT_COMMIT" > "$folder/COMMIT"
+        # The commit is the script's own, so the pin and the files it names are stated once.
+        run: python Develop/Fonts/fetch.py
 
       - name: Build
         run: dotnet build Plinth.sln

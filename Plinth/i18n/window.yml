@@ -2,7 +2,7 @@ _version: 2
 
 # What the window itself says. Every word here is read through `PlinthI18N`, the reader the plugins'
 # own translations are read by as well, so a key written here and a key written there are written
-alike.
+# alike.
 
 window:
   title:

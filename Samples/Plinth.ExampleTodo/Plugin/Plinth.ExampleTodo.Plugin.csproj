@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Plinth.ExampleTodo.Plugin</RootNamespace>
+    <!-- A plugin author reads this the way a plugin author reads any surface, so every part of it
+         is said in a comment and the documentation file is where it is read. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Built against the host's own copy of the toolkit, which the load context delegates to, so
+         the controls here are the same `Control` type the host's tree holds. -->
+    <PackageReference Include="Avalonia" Version="12.1.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The contract is the only thing the host and a plugin agree on, and the translations are read
+         by the same reader the host reads its own with. Both are carried by the host, so a plugin
+         ships its own assembly and nothing else. -->
+    <ProjectReference
+            Include="../../../Plinth.Contract/Plinth.Contract.csproj"
+        />
+    <ProjectReference
+            Include="../../../Utilities/DesktopI18n/PlinthI18n.csproj"
+        />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The plugin's own words, laid beside its assembly so that the directory it registers is there
+         the moment the host starts it. They are copied by the target below rather than by
+         `CopyToOutputDirectory`, so that they are the plugin's own and are not handed to a program
+         that references it: a plugin's words are read when it is started, not when it is built. -->
+    <WordsFile Include="i18n/**/*.yml" />
+  </ItemGroup>
+
+  <Target Name="LayOutTheWords" AfterTargets="Build">
+    <Copy
+            SourceFiles="@(WordsFile)"
+            DestinationFolder="$(OutDir)i18n/example_todo"
+            SkipUnchangedFiles="true"
+        />
+  </Target>
+
+</Project>
