@@ -1,11 +1,10 @@
 # What the C# linter makes of this tree, and why.
 #
-# The gate is `cargo ci dotnet-lint`, which asks for the strictest tier the analyzer set carries
-# (`AnalysisMode=All`) and makes every diagnostic an error. Some of what that tier carries does not
-# fit an application, and each such rule is excused here, one at a time, with the reason it is
-# excused. The tier is not lowered for them: a rule excused in writing and a rule never asked are
-# two different things, and this file says which and why, the same division the Rust side makes
-# with a targeted `#[allow(..., reason = ...)]` rather than by dropping a lint group.
+# The strict build asks for the strictest tier the analyzer set carries (`AnalysisMode=All`) and
+# makes every diagnostic an error. Some of what that tier carries does not fit an application, and
+# each such rule is excused here, one at a time, with the reason it is excused. The tier is not
+# lowered for them: a rule excused in writing and a rule never asked are two different things, and
+# this file says which and why.
 #
 # A rule excused here is excused wherever it fires, so the reason has to hold of the whole tree and
 # not of one place. Where it holds of one place only, the code says so instead, beside the code.

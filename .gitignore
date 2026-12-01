@@ -1,116 +1,16 @@
 # Build output: the tree laid out for hand-off under build/.
-# - Written by `cargo dev export` and by each `export-*` part on its own.
-# - Built again rather than moved or edited; a stale layout is dropped by the next export.
-# generated-by: dev/build/src/ops/export.rs
-/build/
+build/
 
-# Build cache: output for every toolchain, cargo and .NET alike.
-# - Expensive to rebuild and not carried by the repository.
-# - The coverage report under `.cache/reports/coverage` is disposable.
-# - The toolchains and the rest of the cache are not disposable.
-# generated-by: null
+# Build cache: every project's output, one directory per project.
+# - Named by `Directory.Build.props`, which puts the output of every project here.
 .cache/
 
-# Third-party sources: clones and files the build draws from rather than carries.
-# - Cloned at the revision a step pins; what is drawn from them is what is committed.
-# - Removing one costs a clone or a download.
-# generated-by: dev/icons/src/main.rs, dev/icons/src/preview.rs, dev/build/src/ops/fonts.rs, dev/build/src/ops/icons.rs
+# Third-party sources: the face the programs are drawn in.
+# - `THIRD_PARTY/Fonts/NotoSans` holds the Noto Sans files, laid beside the programs with their
+#   license; they are not carried by the repository.
 /THIRD_PARTY/
 
-# Adwaita icon set: the pictures, license and release stamp of the pinned release.
-# - Fetched by `cargo dev adwaita` where an export needs them.
-# - `icon-theme.toml` stays in the tree; the files it names belong to the release.
-# generated-by: dev/build/src/ops/adwaita.rs
-/res/desktop-icon-set/adwaita/*
-!/res/desktop-icon-set/adwaita/icon-theme.toml
-
-# ICO files: the Windows pictures drawn from the descriptions under res/icons.
-# - Drawn beside each description by the build script.
-# - A fresh tree gets them before anything reads one.
-# generated-by: utils/icons/build.rs
-/res/icons/**/*.ico
-
-# Corpus files: the chains a chunking policy is measured over.
-# - Captured from the tool that writes the format, or pointed at with `--corpus <dir>`.
-# - Only `policy.toml` and `SCORE.md` are carried; the rest is local.
-# - Removing a captured chain costs the source file and the capture again.
-# generated-by: null
-/modules/chunking/corpus/*
-!/modules/chunking/corpus/*/
-!/modules/chunking/corpus/.gitignore
-!/modules/chunking/corpus/*/policy.toml
-!/modules/chunking/corpus/*/SCORE.md
-/modules/chunking/corpus/*/*/
-
-# Synthetic chain set: deterministic noise the harness measures against itself.
-# - Written with `cargo dev chunker --generate synthetic`.
-# - Ignored whole; it is not a format corpus.
-# generated-by: dev/chunker-harness/src/generate.rs
-/modules/chunking/corpus/synthetic/
-
-# User plans: the plans and audits the plan, audit and work skills keep under todo/.
-# - The user's own working notes, not content the repository carries.
-# - Never removed; the cleanup script skips todo/.
-# generated-by: dev/todo/todo.py
-/todo/
-
-# gitignore-boundary: costly above, temporary below
-# - Above: build output, caches, fetched and generated assets, captured corpora, and the plans under `todo/`.
-# - Below: drafts, logs, benchmark and coverage output, temporary files, and editor or OS state.
-# - A tool splits this file at this line; any of the below may be deleted at any time.
-
-# JetBrains state: the project files the IDE writes.
-# - Local to the editor and safe to delete.
-# - The IDE writes them again when the project is opened.
-# generated-by: null
-.idea/
-
-# Obsidian state: the vault's own settings and workspace.
-# - Local to the editor and safe to delete.
-# - The vault opens without it, with its settings gone.
-# generated-by: null
-.obsidian
-
-# macOS metadata: the files Finder and the system write at a volume root.
-# - `.DS_Store`, `.AppleDouble` and `.LSOverride` are metadata, not content.
-# - Safe to delete; the system writes them again.
-# generated-by: null
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# Thumbnails: the resource forks macOS writes beside a file.
-# - `._*` holds metadata a copy leaves behind.
-# - Safe to delete; the system writes them again.
-# generated-by: null
-._*
-
-# Volume state: files that might appear in the root of a volume.
-# - `.DocumentRevisions-V100`, `.fseventsd` and the rest are the system's own records.
-# - Safe to delete from a checkout; the system writes them again.
-# generated-by: null
-.DocumentRevisions-V100
-.fseventsd
-.Spotlight-V100
-.TemporaryItems
-.Trashes
-.VolumeIcon.icns
-.com.apple.timemachine.donotpresent
-
-# AFP state: directories a remote AFP share may create.
-# - `.AppleDB`, `.AppleDesktop` and the trash folders are the share's own records.
-# - Safe to delete; the share writes them again.
-# generated-by: null
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
-
-# Temporary files: editor and tool leftovers such as `*.tmp`, `*.log` and `*~`.
-# - Written while working, not by a step the tree runs.
-# - Safe to delete at any time.
-# generated-by: null
+# Temporary files: editor and tool leftovers.
 *.tmp
 *.temp
 *~
@@ -119,25 +19,15 @@ Temporary Items
 *.swo
 *.log
 
-# Cargo temporary directory: staging under `.cargo/temp`.
-# - Safe to remove when no cargo command is running.
-# generated-by: null
-.cargo/temp
-
-# Windows device name: a file named `nul`, written when a command redirects to it.
-# - `nul` is a reserved device name on Windows, never content.
-# - Safe to delete.
-# generated-by: null
-nul
-
-# Drafts: working files and directories named with a leading `__`.
-# - Includes benchmark scratch such as `dev/chunker-harness/__scratch`.
-# - The cleanup script removes `__` files and `__` directories.
-# generated-by: null
+# Drafts: working files named with a leading `__`, the changelog's draft and its rewrites among them.
 __*
 
-# Profiling output: `.profraw` files from instrumented builds.
-# - Written by cargo and .NET when coverage or profiling is on.
-# - Safe to delete; the next instrumented run writes them again.
-# generated-by: null
-*.profraw
+# IDE state: the project files the editors write.
+.idea/
+.vs/
+
+# macOS metadata: the files Finder and the system write.
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
