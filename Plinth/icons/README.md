@@ -6,10 +6,11 @@ They are Phosphor Icons, taken from the set's own repository,
 [phosphor-icons/core](https://github.com/phosphor-icons/core), under the [MIT License](https://github.com/phosphor-icons/core/blob/main/LICENSE).
 The license itself is `LICENSE`, copied from the commit below.
 
-**The set is not vendored here.** It is a shallow clone under `THIRD_PARTY/phosphor-icons/`, which
-git ignores, and the pictures are drawn from it by `cargo dev icons` rather than copied by hand, so
-that what is drawn is what the pinned commit holds. The manifest is `app/desktop/icons.toml`:
-another picture is another name there rather than another file in this directory.
+**The set is not vendored here.** It is a shallow clone under `THIRD_PARTY/phosphor-icons/` in the
+`rorolala-vcs` repository, which git ignores there, and the pictures are drawn from it by
+`cargo dev icons` rather than copied by hand, so that what is drawn is what the pinned commit holds.
+The manifest is `app/desktop/icons.toml` in that repository: another picture is another name there
+rather than another file here, and it arrives here as the file that run writes.
 
 - drawn from: `2b75f3ad12b420c9504ef05df8d2564a28f8500e`, at `regular`
 - handed over under: `rorolala.*`

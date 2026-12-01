@@ -66,10 +66,10 @@ dotnet_diagnostic.CA1716.severity = none
 # The analyzer cannot see the serializer that makes them, so it cannot see the use.
 dotnet_diagnostic.CA1812.severity = none
 
-# A type whose name repeats its namespace's: the Desktop's kernel types live under the program's own
-# namespace and are named the way C# names a program, `RorolalaDesktop.App`, `RorolalaDesktop.
-# MainWindow`, which is what a markup compiler and an entry point look for. The repetition is the
-# convention here rather than an accident.
+# A type whose name repeats its namespace's: the host's kernel types live under `Plinth` and are
+# named the way C# names a program, `Plinth.App`, `Plinth.MainWindow`, which is what a markup
+# compiler and an entry point look for. The repetition is the convention here rather than an
+# accident.
 dotnet_diagnostic.CA1724.severity = none
 
 # Types that could be internal: the markup compiler and the program's entry point name these from

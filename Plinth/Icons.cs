@@ -9,9 +9,10 @@ namespace Plinth;
 /// </summary>
 /// <remarks>
 /// The window's own buttons, and nothing else: everything a dock or a menu is drawn with belongs to the
-/// plugin that draws it, and what is here is the part of the window the host owns. They are drawn from the
-/// pinned Phosphor Icons set by <c>cargo dev icons</c>, the manifest is <c>app/desktop/icons.toml</c>,
-/// and the keys below are generated from that manifest rather than written by hand.
+/// plugin that draws it, and what is here is the part of the window the host owns. They are drawn in the
+/// `rorolala-vcs` repository from the pinned Phosphor Icons set by <c>cargo dev icons</c>, the manifest
+/// is <c>app/desktop/icons.toml</c> there, and the keys below are generated from that manifest rather
+/// than written by hand.
 /// <para>
 /// They travel embedded in the host's own assembly rather than beside it, for the reason a plugin's do:
 /// what is read at runtime is what the program is, and a picture in a directory is a second thing to keep

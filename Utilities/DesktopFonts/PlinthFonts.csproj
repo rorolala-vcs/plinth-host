@@ -20,13 +20,14 @@
 
   <ItemGroup>
     <!-- The face the programs are drawn in, embedded so that it travels in them. The files are not
-         vendored: `cargo dev fonts` fetches them from the pinned Noto Sans commit into
-         `THIRD_PARTY/Fonts/NotoSans`, and the same files are laid beside the programs under
-         `THIRD_PARTY/Fonts/NotoSans` with their license. A build that has not fetched them yet has
-         no resource and falls back to the machine's own face. -->
+         vendored: the tree's checks fetch them from the pinned Noto Sans commit into
+         `THIRD_PARTY/Fonts/NotoSans`, with their license, and a person setting up a machine fetches
+         the same set. A build that has not fetched them yet has no resource and falls back to the
+         machine's own face. -->
     <AvaloniaResource
-      Include="../../THIRD_PARTY/Fonts/NotoSans/*.ttf"
-      Link="Assets/Fonts/NotoSans/%(Filename)%(Extension)" />
+            Include="../../THIRD_PARTY/Fonts/NotoSans/*.ttf"
+            Link="Assets/Fonts/NotoSans/%(Filename)%(Extension)"
+        />
   </ItemGroup>
 
 </Project>

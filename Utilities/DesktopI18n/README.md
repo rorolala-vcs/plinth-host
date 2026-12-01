@@ -6,4 +6,4 @@ Reads the `rust-i18n` translation files the command line keeps and answers the D
 
 ## Boundary
 
-It owns reading the YAML files, registering directories in the order that decides precedence, and resolving a key with its values. It does not author translations, which are written under `app/cli/rola/i18n/` in `en` and `zh-CN`, and it does not draw UI: the desktop program under `app/desktop` draws what it is handed.
+It owns reading the YAML files, registering directories in the order that decides precedence, and resolving a key with its values. It does not author translations, which are written under `app/cli/rola/i18n/` in `en` and `zh-CN` in the `rorolala-vcs` repository, and it does not draw UI: the program that embeds it draws what it is handed.

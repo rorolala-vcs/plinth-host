@@ -20,8 +20,9 @@
   <ItemGroup>
     <!-- The pictures the window's own buttons are drawn as, embedded so that they travel in the program
          itself and not beside it: the program is what they belong to, and a picture in a directory is one
-         more thing that can be left behind by a copy of it. They are drawn from the pinned Phosphor Icons
-         set by `cargo dev icons`, and the keys they are read by are generated from the same manifest. -->
+         more thing that can be left behind by a copy of it. They are drawn in the `rorolala-vcs`
+         repository from the pinned Phosphor Icons set by `cargo dev icons`, and the keys they are read by
+         are generated from the same manifest there. -->
     <EmbeddedResource Include="icons/*.png" />
   </ItemGroup>
 
@@ -53,20 +54,14 @@
     <!-- The host compiles against the same contract its plugins do, so the two agree by construction
          rather than by being kept in step by hand. -->
     <ProjectReference Include="../Plinth.Contract/Plinth.Contract.csproj" />
-    <ProjectReference
-            Include="../Utilities/DesktopI18n/PlinthI18n.csproj"
-        />
+    <ProjectReference Include="../Utilities/DesktopI18n/PlinthI18n.csproj" />
     <!-- The face every word is set in, embedded in one assembly the program and the launcher carry, so
          that the two are drawn with one font and a plugin that draws text of its own reads the same
          family. -->
-    <ProjectReference
-            Include="../Utilities/DesktopFonts/PlinthFonts.csproj"
-        />
+    <ProjectReference Include="../Utilities/DesktopFonts/PlinthFonts.csproj" />
     <!-- The renderer the host's own dock-tab menu is drawn by, and the one every plugin draws its
          menus with: one assembly in the program, delegated to the plugins, rather than a copy each. -->
-    <ProjectReference
-            Include="../Utilities/DesktopMenu/PlinthMenu.csproj"
-        />
+    <ProjectReference Include="../Utilities/DesktopMenu/PlinthMenu.csproj" />
     <!-- Carried rather than used. A plugin's dependencies are what the host itself carries, since
          nothing but a plugin's own assembly is laid beside it; the icons are one of them, so the host
          has to have them for a plugin to be allowed to ask for them. -->

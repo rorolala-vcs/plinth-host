@@ -6,4 +6,4 @@
 
 ## Boundary
 
-Plinth does not decide what a product is. The configuration root, the program icon, the dock a called run opens, the plugin directory and the translation directory come from an `IPlinthApplication` under `application/` beside `PlinthHost`; a host with no such assembly runs the same shell with no plugins. File operations, version control and material previews belong to the plugins, and the product that ships them lives in `app/desktop`.
+Plinth does not decide what a product is. The configuration root, the program icon, the dock a called run opens, the plugin directory and the translation directory come from an `IPlinthApplication` under `application/` beside `PlinthHost`; a host with no such assembly runs the same shell with no plugins. File operations, version control and material previews belong to the plugins, and the product that ships them is `RorolalaDesktop` in the `rorolala-vcs` repository.

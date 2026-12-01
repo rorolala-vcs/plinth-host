@@ -7,9 +7,9 @@ namespace Plinth.Fonts;
 /// machine.
 /// </summary>
 /// <remarks>
-/// The family is Noto Sans, embedded from the files `cargo dev fonts` fetches at its pinned commit.
-/// The same files are laid beside the programs under <c>THIRD_PARTY/Fonts/NotoSans</c>, with the
-/// license they are distributed under, so a program carries both the face and the terms it comes with.
+/// The family is Noto Sans, embedded from the files at their pinned commit, which the tree's checks
+/// fetch into `THIRD_PARTY/Fonts/NotoSans`. The same files travel beside the programs with the license
+/// they are distributed under, so a program carries both the face and the terms it comes with.
 /// <para>
 /// <see cref="Address"/> is a property rather than a constant: reading it is what loads this assembly,
 /// whose resources Avalonia's asset loader reads for the family.
