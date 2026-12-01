@@ -17,7 +17,9 @@ obj/
 *.log
 
 # Drafts: working files named with a leading `__`, the changelog's draft and its rewrites among them.
-__*
+# The rule is the repository root rather than every directory, because that is where they are written,
+# and because a Python package's `__init__.py` and `__main__.py` are source and are named that way.
+/__*
 
 # Python byte code: the cache a run of the changelog editor writes beside it.
 __pycache__/
