@@ -1,3 +1,5 @@
+<!-- The title is the design-time stand-in: a window is titled from `window.title` and `window.titled`
+     before it is shown, and this is what a preview of the markup reads. -->
 <Window
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -9,7 +11,7 @@
     x:Class="Plinth.MainWindow"
     Width="1100"
     Height="720"
-    Title="Rorolala Desktop"
+    Title="Plinth"
     ExtendClientAreaToDecorationsHint="True"
     WindowDecorations="BorderOnly"
 >
