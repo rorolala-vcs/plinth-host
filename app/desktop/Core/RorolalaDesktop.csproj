@@ -30,7 +30,7 @@
          never names the product, and a host built without this assembly runs the same shell with no
          plugins. -->
     <ProjectReference
-            Include="../../../modules/plinth-host/Plinth/Plinth.csproj"
+            Include="../../../Plinth/Plinth.csproj"
         />
   </ItemGroup>
 

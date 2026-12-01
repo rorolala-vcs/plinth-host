@@ -40,7 +40,7 @@
     <!-- The shell itself. This suite drives its own types, the configuration, the plugin manager,
          the registries, the log, rather than only the contract it publishes. -->
     <ProjectReference
-            Include="../../modules/plinth-host/Plinth/Plinth.csproj"
+            Include="../../Plinth/Plinth.csproj"
         />
     <!-- The face the programs are drawn in, which the suites measure text with. -->
     <ProjectReference
